@@ -52,7 +52,7 @@ const loginController = async (req, res) => {
 const logoutController = async (req, res) => {
     req.session.destroy((err) => {
         if(err) return res.status(500).json({mesaage: "Logout Unsuccessful!"})
-        return res.staus(200).json({message: "Logout successful"})
+        return res.status(200).json({message: "Logout successful"})
     })
 }
 

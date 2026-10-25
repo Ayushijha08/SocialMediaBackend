@@ -8,3 +8,5 @@ userRouter.post('/register', userRegisterController)
             .post('/login', loginController)
             .get('/logout', isAuthenticated, logoutController)
 module.exports = userRouter
+
+// server-side-rendering -> .ejs file -> it's basically an HTML file
