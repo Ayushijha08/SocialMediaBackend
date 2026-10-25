@@ -1,5 +1,6 @@
 const {createUser, findUser} = require("../models/authModel");
 const userDetailsValidation = require("../utils/authUtils");
+const bcrypt = require("bcrypt")
 
 const userRegisterController = async (req, res) => {
     // const {name, username, email, password} = req.body;
@@ -21,9 +22,15 @@ const loginController = async (req, res) => {
     if(!loginKey || !password) return res.status(400).json({success: false, message: "Missing login credentials!"})
 
     try {
+        console.log('finding user process');
+        
         const userInfo = await findUser(loginKey);
         // check the password
+        console.log('user found');
+        
         const isPasswordMatched = await bcrypt.compare(password, userInfo.password)  // bcrypt.compare returns a booelan
+        console.log('password matched!');
+        
         if(!isPasswordMatched) return res.status(400).json({success: false, message: "Incorrect password"})
         // session based authentication
         // at this point, we need to initiate a fresh session
@@ -36,6 +43,8 @@ const loginController = async (req, res) => {
         return res.status(200).json({message: 'Login Successful!' })
         // session = {isAuth: true, user: {...}}
     } catch (error) {
+        console.log('error', error);
+        
         return res.status(500).json({sucess: false, message: "Internal server error", error: error})
     }
 }

@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 8000;
 const mongoose = require("mongoose");
 const userRouter = require("./routers/userRouter");
 const session = require('express-session')
-const mongoSession = require('connect-mongodb-session')
+const mongoSession = require('connect-mongodb-session')(session)
 const store = new mongoSession({
     uri: process.env.MONGO_URI,
     collection: "sessions"
@@ -22,7 +22,7 @@ app.use(session({
     secret: process.env.SECRET_KEY,
     store: store,
     resave: false,
-    saveUninitialized: fasle
+    saveUninitialized: false
 }))
 app.use(express.json())  // body-parser
 app.use(express.urlencoded({extended: true}))
