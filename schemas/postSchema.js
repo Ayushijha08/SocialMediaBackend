@@ -31,10 +31,10 @@ const postSchema = new Schema({
     isDeleted: {
         type: Boolean,
         deafult: false
-    },
-    deletionDateTime: {
-        type: String,
     }
+    // deletionDateTime: {
+    //     type: String,
+    // }
 })
 
 module.exports = mongoose.model("post", postSchema)

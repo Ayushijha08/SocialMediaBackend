@@ -40,6 +40,11 @@ const loginController = async (req, res) => {
             email: userInfo.email,
             userID: userInfo._id
         }
+        // explore access token and refresh tokens
+        
+        // Pre-reqs - validation must
+        // 1. create a token
+        // 2. send the response back to frontend 
         return res.status(200).json({message: 'Login Successful!' })
         // session = {isAuth: true, user: {...}}
     } catch (error) {
