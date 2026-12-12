@@ -9,4 +9,13 @@ const postBodyValidator = async ({title, description}) => {
     })
 }
 
-module.exports = postBodyValidator;
+const editPostValidator = ({title, description, imageUrl}) => {
+    const obj = {}
+    if(title) obj.title = title;
+    if(description) obj.description = description;
+    if(imageUrl) obj.imageUrl = imageUrl;
+
+    return obj;
+}
+
+module.exports = {postBodyValidator, editPostValidator};
