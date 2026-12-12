@@ -13,5 +13,18 @@ const createPost = async ({ title, description, userId, imageUrl }) => {
         }
     })
 }
+const getPosts= async (userId)=>{
+    return new Promise(async (resolve, reject)=>{
+        try{
+            const posts= await postSchema.findById(userId)
+            resolve(posts)
+        }
+        catch(error){
+             reject(error)
+        }
+        
 
-module.exports = createPost
+    })
+}
+
+module.exports = {createPost,getPosts}
